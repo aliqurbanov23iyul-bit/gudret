@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffdc31">
+<meta name="description" content="Güdrət’e özel bir ada, bir avuç goril ve ödenmemiş bir kahve borcu.">
+<title>Güdrət Adası • Recep Abi ve Goriller</title>
+<link rel="icon" href="assets/muz.svg">
+<link rel="preload" as="image" href="assets/recep.webp">
+<link rel="preload" as="font" crossorigin type="font/woff2" href="assets/FeVQS0BTqb0h60ACH55Q2A.woff2">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="ada.js"></script>
+<link rel=stylesheet href=layout.css>
+<link rel="stylesheet" href="ada-plus.css">
+<script defer src="sesler.js"></script>
+<script defer src="ada-plus.js"></script>
+<script defer src="oyun.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <symbol id="call" viewBox="0 0 24 24"><path d="M4 2h4l2 6-3 2c2 4 3 5 7 7l2-3 6 2v4c0 3-4 3-7 2C7 19 2 13 1.8 6 1.6 4 2 2 4 2Z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="halt" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="vol" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2ZM16 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="dice" viewBox="0 0 32 32"><g transform="rotate(14 16 16)"><rect x="4" y="4" width="24" height="24" rx="5" fill="currentColor" stroke-width="1.2"/><path d="M10.5 10.5h.1m10.9 0h.1M16 16h.1m-5.6 5.5h.1m10.9 0h.1" stroke="var(--pips,#fff)" stroke-width="4.1"/></g></symbol>
+ <symbol id="go" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 8 4l13 7q1.7 1 0 2L8 20q-2 1-2-1Z" fill="currentColor"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.55"/><path d="M17.8 6.1h.1" stroke-width="3"/></symbol>
+ <symbol id="tt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 1h3.3c.4 3 2.1 5.1 5.5 5.5v3.9q-3.3 0-5.6-1.8v7.5c0 9.2-13.9 9.3-13.9.1a7 7 0 0 1 8.2-6.9v4.1a3 3 0 1 0 1.7 2.8L13.2 1Z"/></symbol>
+ <symbol id="cup" viewBox="0 0 24 24"><path d="M3 9h14v5q0 5-7 5t-7-5ZM17 9h2a3 3 0 0 1 0 6h-2M2 22h18M6 2l1 3m3-3 1 3m3-3 1 3"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5"/></symbol>
+ <symbol id="star" viewBox="0 0 42 42"><path fill="currentColor" stroke="none" d="M20 1L27 14 41 16 31 26 33 41 20 34 7 40 10 26 0 15 14 14Z"/></symbol>
+</defs>
+</svg>
+<a class="skip" href="#geyik">GIF’lere geç</a>
+<header>
+ <div class="bar">
+  <a href="#giris" class="brand" aria-label="Güdrət Adası ana sayfa"><img src="assets/muz.svg" alt=""><span>Güdrət <b>Adası</b></span></a>
+  <nav id="nav" aria-label="Ada menüsü">
+   <a href="#giris" aria-current="location">Giriş</a>
+   <a href="#geyik">Geyik</a>
+   <a href="#alo">Alo Recep</a>
+   <a href="#orman">Orman TV</a>
+   <a href="#tur">Ada Turu</a>
+   <a href="#test">Test</a>
+   <a href="#muzlar">Muz Avı</a>
+   <a href="#kahve">Kahve</a>
+   <a href="#iletisim">İletişim</a>
+  </nav>
+  <div class="tools">
+   <button id="sound" class="btn small" aria-label="Müzik ve ses efektleri" aria-pressed="false"><svg><use href="#mute"/></svg><span>Ses kapalı</span></button>
+   <button id="menu" class="btn small" aria-label="Menü" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5H21M3 12H21M3 19H21"/></svg></button>
+  </div>
+ </div>
+ <div class="journey" aria-hidden="true"><i></i></div>
+</header>
+<main>
+ <section id="giris" aria-labelledby="hello">
+  <div class="cover">
+   <div class="island-bg"></div>
+   <div class="poster">
+    <div class="intro">
+     <h1 id="hello" aria-label="N’aber, Güdrət!"><span>N’aber,</span><strong>Güdrət!</strong></h1>
+     <p>Bu site sana özel, kanka! Recep abi hazır,<br class="desk"> goriller zaten kontrolden çıktı.</p>
+     <div class="actions">
+      <a href="#geyik" class="btn primary"><svg><use href="#go"/></svg>Hadi başlayalım</a>
+      <button class="btn round" id="surprise" aria-label="Rastgele bir GIF göster" title="Rastgele bir GIF göster"><svg><use href="#dice"/></svg></button>
+     </div>
+    </div>
+    <div class="duo">
+     <img src="assets/recep.webp" alt="Çiçekli gömleğiyle Recep İvedik ve güneş gözlüklü goril kahkaha atıyor." width="1254" height="1254" fetchpriority="high">
+     <button class="bubble" id="quip" aria-label="Recep abiden yeni bir laf">
+      <svg viewBox="0 0 215 121" preserveAspectRatio="none" aria-hidden="true"><path d="M107 4C41 1 4 20 4 51S45 101 114 100L146 97Q167 112 194 114Q175 102 173 88C196 80 211 67 211 48C211 20 169 4 107 4Z"/></svg>
+      <span aria-live="polite">Ooo, kimler<br>gelmiş!</span>
+     </button>
+    </div>
+    <button class="banana" id="rain" aria-label="Muz yağdır" title="Muz yağdır"><img alt="" src="assets/muz.svg"></button>
+   </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="crawl"></div></div>
+ </section>
+ <section id="geyik" class="paper section" aria-labelledby="mhead">
+  <div class="inner">
+   <div class="stack reveal">
+    <h2 id="mhead">Geyik <em>Köşesi</em></h2>
+    <p>Güdrət’in bir günü, Recep abinin yorumuyla.</p>
+   </div>
+   <div class="strip" id="strip" aria-live="polite"></div>
+   <button class="btn yellow" id="shuffle"><svg><use href="#dice"/></svg>Karıştır</button>
+  </div>
+ </section>
+ <section id="alo" aria-labelledby="alotitle">
+  <div class="inner callwrap">
+   <div class="handset">
+    <div class="phone">
+     <div class="phonebar"><b>G-Mobil</b><i></i><span>4.5G</span></div>
+     <img id="caller" width="480" height="480" loading="lazy" src="assets/kare-7.webp" alt="Recep telefonda">
+     <div class="contact">Recep Abi</div>
+     <p id="ringStatus" aria-live="polite">Görüntülü arıyor…</p>
+     <div class="pick">
+      <button id="reject"><span><svg><use href="#call"/></svg></span>Reddet</button>
+      <button id="accept"><span><svg><use href="#call"/></svg></span>Aç</button>
+     </div>
+    </div>
+   </div>
+   <div class="hotline reveal">
+    <h2 id="alotitle">Recep abi<br><em>arıyor!</em></h2>
+    <p id="callCopy" aria-live="polite">Güdrət, üç kere aradı. Dördüncüde eve gelir.</p>
+    <div class="pads" aria-label="Recep abinin replikleri"></div>
+   </div>
+  </div>
+ </section>
+ <section id="orman" aria-labelledby="tvhead" data-station="0">
+  <div class="inner tvwrap">
+   <div class="tvtext reveal">
+    <h2 id="tvhead">Orman <em>TV</em></h2>
+    <div class="program" aria-live="polite">
+     <h3 id="show">Gündüz kuşağı</h3>
+     <p id="synopsis">Güdrət, kumanda sende. Şimdilik ailecek izlenebilir.</p>
+    </div>
+    <button class="btn primary" id="change"><svg><use href="#go"/></svg><span>Gece yayınına geç</span></button>
+   </div>
+   <div class="tele reveal">
+    <div class="aerial" aria-hidden="true"><i></i><i></i></div>
+    <div class="case">
+     <div class="crt"><img src="assets/ikili.webp" loading="lazy" alt="İki goril karşı karşıya" id="screen"><span id="channel">ORMAN 1</span></div>
+     <div class="tuner" aria-hidden="true"><i></i><i></i><b></b><span>G-TV</span></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="tur" aria-labelledby="tourTitle">
+  <div class="projection">
+   <h2 id="tourTitle">Bir kahveye <em>çıktık…</em></h2>
+   <div class="reel"><div class="film"></div></div>
+   <div class="timeline"><div class="stops" role="group" aria-label="Fotoğraf seç"></div><span id="sceneCount"></span></div>
+   <a class="skipTour" href="#test">Turu geç</a>
+  </div>
+ </section>
+ <section id="test" aria-labelledby="quizTitle">
+  <div class="inner quizwrap">
+   <div class="quizIntro reveal">
+    <h2 id="quizTitle">Hangi<br><em>Recep’sin?</em></h2>
+    <figure class="polaroid"><img id="quizImage" src="assets/kare-9.webp" alt="Recep şaşkın şaşkın bakıyor" loading="lazy"><figcaption id="picNote">Güdrət, dürüst ol.</figcaption></figure>
+   </div>
+   <div class="quizPaper">
+    <div class="quizbar"><span id="quizNum"></span><div id="meter"></div></div>
+    <h3 tabindex="-1" id="quizQ"></h3>
+    <div id="choices"></div>
+    <button id="backQ" hidden>Önceki soru</button>
+   </div>
+  </div>
+ </section>
+ <section id="muzlar" aria-labelledby="huntTitle">
+  <div class="inner huntwrap">
+   <div class="rules reveal">
+    <h2 id="huntTitle">Muz <em>avı!</em></h2>
+    <p>Güdrət, goriller manavı bastı! 15 saniyede yakalayabildiğin kadar muza dokun.</p>
+    <div class="highscore"><img src="assets/muz.svg" alt=""><span id="best">Rekorun 0 muz</span></div>
+   </div>
+   <div class="arcade">
+    <div class="scoreboard"><b id="timer">15 sn</b><span>ADA ARCADE</span><b id="points">0 muz</b></div>
+    <div id="jungle">
+     <div id="ready">
+      <img src="assets/muz.svg" alt="">
+      <h3 id="result" role="status">Manavı kurtar!</h3>
+      <p id="rank"></p>
+      <button class="btn primary" id="startHunt"><svg><use href="#go"/></svg><span>Oyuna başla</span></button>
+     </div>
+     <div id="fruit"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="kahve" aria-labelledby="coffeehead">
+  <div class="inner coffeewrap">
+   <img class="waiter" src="assets/kahve.webp" alt="Recep abi bir fincan Türk kahvesiyle bekliyor." loading="lazy" width="1254" height="1254">
+   <div class="receipt reveal">
+    <span class="checktitle">Güdrət Adası • Adisyon</span>
+    <h2 id="coffeehead">Bana bir kahve<br><em>borçlusun!</em></h2>
+    <dl><div><dt>Özel site tasarımı</dt><dd>1 kahve</dd></div>
+     <div><dt>Recep abinin kaşesi</dt><dd>İkram</dd></div>
+     <div><dt>Gorillerin muzu</dt><dd>Benden</dd></div>
+     <div><dt>Toplam</dt><dd>1 kahve</dd></div>
+    </dl>
+    <div id="pledge"><button id="promise" class="btn primary"><svg><use href="#cup"/></svg>Kahve benden!</button></div>
+    <p class="secret" id="promised" role="status"></p>
+   </div>
+  </div>
+ </section>
+</main>
+<footer id="iletisim" class="paper">
+ <div class="stack reveal">
+  <p id="lastline">Güdrət, sıra sende!</p>
+  <h2>Kahveyi ne zaman<br><em>içiyoruz?</em></h2>
+  <div class="socials">
+   <a class="btn" href="https://www.instagram.com/ok4nnerr/" target="_blank" rel="noopener noreferrer"><svg><use href="#ig"/></svg>Instagram</a>
+   <a class="btn" href="https://www.tiktok.com/@ok4nnerr" target="_blank" rel="noopener noreferrer"><svg><use href="#tt"/></svg>TikTok</a>
+  </div>
+ </div>
+ <div class="peek" aria-hidden="true"><img src="assets/recep.webp" alt="" loading="lazy"></div>
+ <a class="back" href="#giris"><img alt="" src="assets/muz.svg">Başa dön</a>
+</footer>
+<dialog id="viewer" aria-labelledby="caption">
+ <div class="zoom">
+  <button class="btn round" id="dismiss" aria-label="Kapat" autofocus><svg><use href="#close"/></svg></button>
+  <h3 id="caption"></h3>
+  <img id="big" alt="">
+  <p id="joke"></p>
+  <div class="zoomTools"><button class="btn" id="listen"><svg><use href="#vol"/></svg>Dinle</button>
+  <button class="btn yellow" id="next"><svg><use href="#dice"/></svg>Bir tane daha</button></div>
+ </div>
+</dialog>
+<audio id="voice" preload="none"></audio>
+<audio id="theme" preload="auto" loop></audio>
+<dialog id="introSound" aria-labelledby="soundTitle" aria-describedby="songName">
+ <div class="invite">
+  <div class="vinyl" aria-hidden="true"><img src="assets/muz.svg" alt=""></div>
+  <div class="songText"><h2 id="soundTitle" tabindex="-1" autofocus>Güdrət, müziği açalım mı?</h2>
+   <p id="songName">Recep İvedik tema müziği</p></div>
+  <div class="invButtons">
+   <button class="btn primary" id="withMusic"><svg><use href="#vol"/></svg>Müzikle başla</button>
+   <button id="silent">Sessiz başla</button>
+  </div>
+ </div>
+</dialog>
+<div class="soundNote" role="status"></div>
+<div id="fx" aria-hidden="true"></div>
+</body>
+</html>
